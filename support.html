@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support | AravPandeyPlayz</title>
+  <link rel="icon" type="image/png" href="server-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --x: 50%; --y: 50%; --text: #e7f9ff; --muted: #9bb3c1; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(60vmax 60vmax at var(--x) var(--y), rgba(0,255,255,0.16), transparent 70%),
+        radial-gradient(40vmax 30vmax at calc(var(--x) + 10%) calc(var(--y) + 10%), rgba(255,0,140,0.12), transparent 70%),
+        repeating-linear-gradient(135deg, #07090f 0px, #07090f 2px, #0a0f16 2px, #0a0f16 4px);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .noise { position: fixed; inset: 0; pointer-events: none; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.03"/></svg>'); mix-blend-mode: overlay; }
+    header { display:flex; align-items:center; gap:12px; padding:14px 20px; }
+    header img { width: 32px; height: 32px; filter: drop-shadow(0 0 6px #00e5ff); }
+    header .brand { font-family: 'Orbitron', sans-serif; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .wrap { display:grid; place-items:center; min-height: calc(100vh - 80px); padding: 24px; }
+    .card { max-width: 740px; background: rgba(12,16,24,0.65); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; text-align:center; }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(28px,6vw,52px); margin: 0 0 10px; text-shadow: 0 0 14px rgba(0,229,255,0.45); }
+    .email { font-family: 'Orbitron', sans-serif; font-size: clamp(16px,3.5vw,22px); color:#cdefff; text-shadow: 0 0 8px rgba(0,229,255,0.6); }
+    .actions { display:flex; gap:14px; justify-content:center; margin-top:16px; }
+    .neon-btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; border:2px solid rgba(0,229,255,0.6); color:#e7f9ff; text-decoration:none; font-family:'Orbitron',sans-serif; font-weight:700; text-transform:uppercase; box-shadow:0 0 12px rgba(0,229,255,0.45), inset 0 0 10px rgba(0,229,255,0.25); }
+    .neon-btn:hover { border-color: rgba(255,42,173,0.7); box-shadow:0 0 16px rgba(255,42,173,0.55), inset 0 0 12px rgba(255,42,173,0.35); }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header>
+    <img src="server-icon.png" alt="Logo">
+    <div class="brand">Support</div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h1>Support</h1>
+      <div class="email">email - support@aravpandeyplayz.qzz.io</div>
+      <div class="actions">
+        <a class="neon-btn" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Mouse-follow background
+    (function() {
+      const root = document.documentElement;
+      const update = (x, y) => {
+        root.style.setProperty('--x', x + '%');
+        root.style.setProperty('--y', y + '%');
+      };
+      window.addEventListener('mousemove', (e) => {
+        const x = Math.round((e.clientX / window.innerWidth) * 100);
+        const y = Math.round((e.clientY / window.innerHeight) * 100);
+        update(x, y);
+      }, { passive: true });
+      update(50, 50);
+    })();
+  </script>
+</body>
+</html>
